@@ -16,6 +16,16 @@ export function downloadBlob(blob: Blob, filename: string): void {
 
 export type ZipEntry = { name: string; data: Uint8Array }
 
+/** A PDF blob from raw bytes. */
+export function pdfBlob(bytes: Uint8Array): Blob {
+  return new Blob([bytes as BlobPart], { type: 'application/pdf' })
+}
+
+/** A Markdown/text blob. */
+export function textBlob(text: string, type = 'text/markdown;charset=utf-8'): Blob {
+  return new Blob([text], { type })
+}
+
 /** Bundle files into a ZIP. PDFs are already compressed, so store without deflate. */
 export function zipEntries(entries: ZipEntry[]): Blob {
   const files: Record<string, Uint8Array> = {}

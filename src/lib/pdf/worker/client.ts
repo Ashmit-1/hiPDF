@@ -87,6 +87,13 @@ export class PdfWorkerClient {
   }
 
   /** Takes ownership of `bytes`. */
+  async splitEach(bytes: ArrayBuffer): Promise<Uint8Array[]> {
+    const response = await this.send({ id: this.nextId++, type: 'split-each', bytes }, [bytes])
+    if (response.type !== 'files') throw new PdfError('worker', 'Unexpected worker response.')
+    return response.files.map((file) => new Uint8Array(file))
+  }
+
+  /** Takes ownership of `bytes`. */
   async organize(bytes: ArrayBuffer, pages: PageRef[]): Promise<Uint8Array> {
     const response = await this.send({ id: this.nextId++, type: 'organize', bytes, pages }, [bytes])
     if (response.type !== 'bytes') throw new PdfError('worker', 'Unexpected worker response.')

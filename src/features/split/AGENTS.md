@@ -1,5 +1,6 @@
 # src/features/split/
 
-UI for choosing pages to keep. Range parsing and validation live in
-`src/lib/util/ranges.ts`; the extraction itself is `splitPdf` in
-`src/lib/pdf/worker/engine.ts`.
+- `SplitTool.tsx` — range input, presets, and the two split modes.
+
+Range parsing lives in `src/lib/util/ranges.ts`; the work is `splitPdf` and
+`splitEachPage` in `src/lib/pdf/worker/engine.ts`.

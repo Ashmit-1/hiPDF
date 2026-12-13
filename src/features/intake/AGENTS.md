@@ -1,7 +1,7 @@
 # src/features/intake/
 
-The entry point of the app: the drop zone, the file picker button, and the list of
-loaded documents.
+- `UploadZone.tsx` — drop zone, file picker, drag state.
+- `FileList.tsx` — the loaded documents, with remove and clear.
 
 Validation itself lives in `src/lib/pdf/validate.ts`; this folder only renders its
 results and surfaces errors to the user.

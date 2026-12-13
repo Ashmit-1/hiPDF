@@ -48,6 +48,22 @@ export async function splitPdf(bytes: ArrayBuffer, pages: number[]): Promise<Uin
   return output.save(SAVE_OPTIONS)
 }
 
+/** One single-page document per page, in page order. */
+export async function splitEachPage(bytes: ArrayBuffer): Promise<Uint8Array[]> {
+  const source = await load(bytes)
+  const results: Uint8Array[] = []
+
+  for (let index = 0; index < source.getPageCount(); index += 1) {
+    const single = await PDFDocument.create()
+    const [page] = await single.copyPages(source, [index])
+    single.addPage(page)
+    stamp(single)
+    results.push(await single.save(SAVE_OPTIONS))
+  }
+
+  return results
+}
+
 /** Rebuild a document from an explicit page list, applying extra rotation. */
 export async function organizePdf(bytes: ArrayBuffer, pages: PageRef[]): Promise<Uint8Array> {
   if (pages.length === 0) throw new Error('The document would have no pages left.')

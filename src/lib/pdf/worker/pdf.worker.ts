@@ -1,6 +1,6 @@
 /** Worker entry point: receive a request, run it off the main thread, reply. */
 import { toPdfError } from '../errors'
-import { inspectPdf, mergePdfs, organizePdf, splitPdf } from './engine'
+import { inspectPdf, mergePdfs, organizePdf, splitEachPage, splitPdf } from './engine'
 import type { WorkerRequest, WorkerResponse } from './protocol'
 
 type WorkerScope = {
@@ -25,6 +25,11 @@ async function handle(request: WorkerRequest): Promise<[WorkerResponse, Transfer
       const bytes = await splitPdf(request.bytes, request.pages)
       const buffer = bytes.buffer as ArrayBuffer
       return [{ id: request.id, ok: true, type: 'bytes', bytes: buffer }, [buffer]]
+    }
+    case 'split-each': {
+      const files = await splitEachPage(request.bytes)
+      const buffers = files.map((file) => file.buffer as ArrayBuffer)
+      return [{ id: request.id, ok: true, type: 'files', files: buffers }, buffers]
     }
     case 'organize': {
       const bytes = await organizePdf(request.bytes, request.pages)

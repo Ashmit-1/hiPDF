@@ -18,12 +18,12 @@ export function parsePageRanges(input: string, pageCount: number): RangeResult {
     const token = raw.trim()
     if (!token) continue
 
-    const match = /^(\d+)?\s*(-\s*(\d+))?$/.exec(token)
+    const match = /^(\d+)?\s*(?:-\s*(\d*))?$/.exec(token)
     if (!match) {
       return { ok: false, error: `"${token}" isn't a page or range.`, at: token }
     }
 
-    const [, startRaw, , endRaw] = match
+    const [, startRaw, endRaw] = match
     const isRange = token.includes('-')
 
     let start: number

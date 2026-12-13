@@ -31,6 +31,12 @@ export function baseName(filename: string): string {
   return dot > 0 ? filename.slice(0, dot) : filename
 }
 
+/** A short unique id, with a fallback for non-secure contexts. */
+export function createId(): string {
+  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID()
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+}
+
 /** Keep filenames safe for a ZIP entry or a download. */
 export function safeFilename(name: string, fallback = 'document'): string {
   const cleaned = name

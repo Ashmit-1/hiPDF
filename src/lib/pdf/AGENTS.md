@@ -1,5 +1,6 @@
 # src/lib/pdf/
 
+- `errors.ts` — typed failures shared by every PDF code path.
 - `validate.ts` — is this file really a PDF, and is it safe to load?
 - `render.ts` — pdf.js: page thumbnails.
 - `text.ts` — pdf.js: text extraction.

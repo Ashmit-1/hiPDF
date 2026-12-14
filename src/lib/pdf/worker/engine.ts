@@ -13,8 +13,8 @@ async function load(bytes: ArrayBuffer): Promise<PDFDocument> {
 }
 
 function stamp(document: PDFDocument): void {
-  document.setProducer('Folio')
-  document.setCreator('Folio')
+  document.setProducer('hiPDF')
+  document.setCreator('hiPDF')
 }
 
 export async function inspectPdf(bytes: ArrayBuffer): Promise<number> {

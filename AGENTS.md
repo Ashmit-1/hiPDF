@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Folio is a browser-only PDF toolkit (React + TypeScript + Vite). There is no backend:
+hiPDF is a browser-only PDF toolkit (React + TypeScript + Vite). There is no backend:
 files are processed in the tab, with heavy work pushed into Web Workers.
 
 ## Where to go next

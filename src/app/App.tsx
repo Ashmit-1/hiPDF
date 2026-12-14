@@ -26,12 +26,15 @@ export function App() {
         <div className="brand">
           <span className="brand__mark" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M7 3h7l4 4v14H7z" />
-              <path d="M14 3v4h4" />
-              <path d="M10 13h5M10 17h5" />
+              <path d="M5 3h9l5 5v13H5z" />
+              <path d="M14 3v5h5" />
+              <path d="M9 20v-6" />
+              <path d="M9 16.6c0-1.3.8-2.1 1.9-2.1s1.9.8 1.9 2.1V20" />
+              <path d="M15.7 16.8V20" />
+              <path d="M15.7 14.6v.01" />
             </svg>
           </span>
-          <span className="brand__name">Folio</span>
+          <span className="brand__name">hiPDF</span>
         </div>
 
         <button

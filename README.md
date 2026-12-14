@@ -1,13 +1,13 @@
-# Folio
+# hiPDF
 
 **PDF tools that stay on your device.**
 
-Folio is a small, quiet PDF toolkit that runs entirely in your browser. Merge documents,
+hiPDF is a small, quiet PDF toolkit that runs entirely in your browser. Merge documents,
 split them apart, reorder or rotate pages, and pull the text out as Markdown — without
 uploading a single byte to a server.
 
 Most online PDF sites ask you to trust them with your contracts, statements, medical
-records and passports. Folio doesn't ask. There is no backend: the file you drop in is
+records and passports. hiPDF doesn't ask. There is no backend: the file you drop in is
 processed by the tab you're already looking at, and it's gone when you close it.
 
 ## What you can do

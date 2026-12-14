@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
-const STORAGE_KEY = 'folio-theme'
+const STORAGE_KEY = 'hipdf-theme'
 
 function initialTheme(): Theme {
   const current = document.documentElement.dataset.theme

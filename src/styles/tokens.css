@@ -22,7 +22,6 @@
   --accent: #4a4ae0;
   --accent-soft: rgba(74, 74, 224, 0.08);
   --accent-ring: rgba(74, 74, 224, 0.3);
-  --glow: rgba(74, 74, 224, 0.09);
 
   --danger: #b42318;
   --danger-soft: rgba(180, 35, 24, 0.08);
@@ -87,7 +86,6 @@
   --accent: #a3a1ff;
   --accent-soft: rgba(163, 161, 255, 0.11);
   --accent-ring: rgba(163, 161, 255, 0.4);
-  --glow: rgba(120, 118, 255, 0.12);
 
   --danger: #ff8f85;
   --danger-soft: rgba(255, 143, 133, 0.1);

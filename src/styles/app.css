@@ -8,15 +8,109 @@
   min-height: 100svh;
 }
 
-/* Soft accent glow behind the top of the page, in both themes. */
+/* Off-white paper with a faint dot grid and drifting document sheets. */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    radial-gradient(58rem 28rem at 50% -12%, var(--glow), transparent 70%),
-    radial-gradient(30rem 20rem at 92% 4%, var(--glow), transparent 75%);
+  overflow: hidden;
+}
+
+.backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--text-faint) 0.5px, transparent 0.5px);
+  background-size: 22px 22px;
+  opacity: 0.16;
+  -webkit-mask-image: radial-gradient(75% 60% at 50% 0%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(75% 60% at 50% 0%, #000 20%, transparent 100%);
+}
+
+.sheet {
+  position: absolute;
+  width: var(--w, 160px);
+  height: calc(var(--w, 160px) * 1.3);
+  padding: 30px 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 13px,
+    color-mix(in srgb, var(--border) 85%, transparent) 13px 14px
+  );
+  background-origin: content-box;
+  background-clip: content-box;
+  opacity: var(--o, 0.35);
+  box-shadow: var(--shadow-md);
+  transform: rotate(var(--rot, -8deg));
+  animation: drift var(--drift, 30s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+.sheet--1 {
+  top: 8%;
+  right: 5%;
+  --w: 168px;
+  --rot: 11deg;
+  --drift: 36s;
+  --o: 0.4;
+}
+
+.sheet--2 {
+  bottom: 9%;
+  left: 3%;
+  --w: 118px;
+  --rot: -12deg;
+  --drift: 44s;
+  --delay: -14s;
+  --o: 0.3;
+}
+
+.sheet--3 {
+  bottom: 24%;
+  right: 15%;
+  --w: 82px;
+  --rot: 4deg;
+  --drift: 40s;
+  --delay: -24s;
+  --o: 0.22;
+}
+
+/* A scanner line sweeping down the top sheet. */
+.sheet--1::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: scan 7s ease-in-out infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, -8deg));
+  }
+  to {
+    transform: translate3d(14px, -24px, 0) rotate(calc(var(--rot, -8deg) + 5deg));
+  }
+}
+
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translateY(118px);
+    opacity: 0.45;
+  }
 }
 
 /* ---------- Header ---------- */
@@ -44,15 +138,24 @@
   font-size: var(--text-lg);
 }
 
-.brand__mark {
+.brand-mark {
   display: grid;
   place-items: center;
+  flex: none;
   width: 26px;
   height: 26px;
   border-radius: 7px;
   background: var(--ink);
   color: var(--ink-text);
+  font-size: 15px;
   box-shadow: var(--shadow-sm);
+}
+
+.brand-mark--lg {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 25px;
 }
 
 .theme-toggle {
@@ -97,27 +200,19 @@
   animation: rise 0.45s var(--ease) both;
 }
 
-.hero__badge {
-  display: inline-flex;
+.hero__lockup {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  padding: 5px 12px 5px 11px;
-  border-radius: var(--r-full);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: var(--text-xs);
-  letter-spacing: 0.01em;
-  box-shadow: var(--shadow-sm);
+  gap: 12px;
+  margin-bottom: 4px;
 }
 
-.hero__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--success);
-  box-shadow: 0 0 0 3px var(--success-soft);
+.hero__eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .hero h1 {
@@ -128,15 +223,7 @@
   font-weight: 600;
 }
 
-/* Marker highlight under the second half of the headline. */
-.hero__mark {
-  background: linear-gradient(180deg, transparent 72%, var(--accent-soft) 72%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  padding-bottom: 2px;
-}
-
-.hero p {
+.hero__lede {
   color: var(--text-muted);
   max-width: 48ch;
   font-size: var(--text-lg);
@@ -154,12 +241,14 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
-  border-radius: var(--r-full);
+  padding: 6px 10px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
-  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.01em;
 }
 
 .features__item svg {
@@ -242,9 +331,9 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-full);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   background: var(--surface-2);
   color: var(--text-muted);
   transition:
@@ -1020,8 +1109,21 @@
     padding: 26px 16px;
   }
 
-  .hero p {
+  .hero__lede {
     font-size: var(--text-md);
+  }
+
+  /* Keep the paper field quiet on small screens. */
+  .sheet--2,
+  .sheet--3 {
+    display: none;
+  }
+
+  .sheet--1 {
+    --w: 96px;
+    --o: 0.18;
+    top: 1%;
+    right: -6%;
   }
 }
 

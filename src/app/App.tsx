@@ -1,4 +1,5 @@
 import { Alert } from '../components/Alert'
+import { BrandMark } from '../components/BrandMark'
 import { Icon } from '../components/Icon'
 import { ResultPanel } from '../components/ResultPanel'
 import { Spinner } from '../components/Spinner'
@@ -30,20 +31,19 @@ export function App() {
 
   return (
     <div className="app">
-      <div className="backdrop" aria-hidden="true" />
+      <div className="backdrop" aria-hidden="true">
+        {files.length === 0 ? (
+          <>
+            <span className="sheet sheet--1" />
+            <span className="sheet sheet--2" />
+            <span className="sheet sheet--3" />
+          </>
+        ) : null}
+      </div>
 
       <header className="topbar">
         <div className="brand">
-          <span className="brand__mark" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 3h9l5 5v13H5z" />
-              <path d="M14 3v5h5" />
-              <path d="M9 20v-6" />
-              <path d="M9 16.6c0-1.3.8-2.1 1.9-2.1s1.9.8 1.9 2.1V20" />
-              <path d="M15.7 16.8V20" />
-              <path d="M15.7 14.6v.01" />
-            </svg>
-          </span>
+          <BrandMark />
           <span className="brand__name">hiPDF</span>
         </div>
 
@@ -61,14 +61,14 @@ export function App() {
       <main className="main">
         {files.length === 0 ? (
           <section className="hero">
-            <span className="hero__badge">
-              <span className="hero__dot" aria-hidden="true" />
-              Runs entirely in your browser
-            </span>
-            <h1>
-              PDF tools that <span className="hero__mark">stay on your device.</span>
-            </h1>
-            <p>Merge, split, organize and extract text. Nothing is uploaded, ever.</p>
+            <div className="hero__lockup">
+              <BrandMark large />
+              <span className="hero__eyebrow">Local PDF toolkit</span>
+            </div>
+            <h1>PDF tools that stay on your device.</h1>
+            <p className="hero__lede">
+              Merge, split, organize and extract text. Nothing is uploaded, ever.
+            </p>
           </section>
         ) : null}
 

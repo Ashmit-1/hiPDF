@@ -1,49 +1,61 @@
-# hiPDF
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/logo-dark.svg">
+  <img src="public/logo-light.svg" alt="hiPDF" width="280">
+</picture>
 
 **PDF tools that stay on your device.**
 
 hiPDF is a small, quiet PDF toolkit that runs entirely in your browser. Merge documents,
-split them apart, reorder or rotate pages, and turn them into Markdown for OCR — without
-uploading a single byte to a server.
+split them apart, reorder or rotate pages, and pull the text out as Markdown. There is no
+backend: the file you drop in is handled by the tab you're already looking at, and it's
+gone when you close it.
 
-Most online PDF sites ask you to trust them with your contracts, statements, medical
-records and passports. hiPDF doesn't ask. There is no backend: the file you drop in is
-processed by the tab you're already looking at, and it's gone when you close it.
+No install, no account, no upload queue.
 
-## What you can do
+## What it does
 
-- **Merge** — combine several PDFs into one, in the order you choose.
-- **Split** — keep just the pages you want (`1-3, 7, 10-12`) or break a document
-  into one file per page.
-- **Organize** — drag pages into a new order, rotate them, or delete the ones you
-  don't need.
-- **Extract text** — OCR a PDF or scan into clean Markdown with [PrivScan](https://privscan.pages.dev).
+**Organize** — reorder, rotate and delete pages on a thumbnail grid.
 
-Everything is client-side, so it works offline once the page has loaded, and there is
-no file size limit imposed by an upload endpoint.
+**Split** — keep only the pages you want (`1-3, 7, 10-12`), or break a file into one PDF
+per page.
 
-## Getting started
+**Merge** — combine several documents into one, in the order you choose.
 
-Open the site, drop a PDF onto the page (or press the upload button), pick a tool, and
-download the result.
+**Extract text** — hand the file to [PrivScan](https://privscan.pages.dev) for
+OCR-backed PDF → Markdown.
 
-To run it locally:
+## Why it works this way
+
+Most "free PDF" sites ask you to trust them with your contracts, bank statements and
+medical records. hiPDF doesn't ask. There is no upload, no account, no queue and no
+retention policy, because there is nowhere for a file to go.
+
+Everything is ordinary browser machinery: `pdf-lib` rewrites documents inside a Web
+Worker, `pdf.js` draws the page previews, and React keeps the interface out of the way.
+
+## Run it locally
+
+Requires Node 20 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the URL it prints. `npm run build` produces a static site you can host
-anywhere.
+Open the URL it prints. To build a static site:
 
-## A few details
+```bash
+npm run build
+```
 
-- Light and dark themes, following your system preference by default.
-- Works on phones, tablets and desktops.
-- Only real PDF files are accepted; anything else is rejected before it's read.
-- Your files never leave the browser. Nothing is uploaded, logged or stored.
+`dist/` is a handful of static files. Host it anywhere.
+
+## Good to know
+
+- 100 MB per file, 250 MB per session, up to 20 documents at once.
+- Password-protected PDFs need to be unlocked first.
+- Scanned pages have no selectable text, which is why Extract hands off to PrivScan.
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).

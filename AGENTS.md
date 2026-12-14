@@ -7,6 +7,7 @@ files are processed in the tab, with heavy work pushed into Web Workers.
 
 - `src/` — all application code. Start here for any change.
 - `docs/` — architecture notes and decisions that don't belong in code.
+- `public/` — static assets served as-is (favicon, logo).
 - `README.md` — user-facing description of the product.
 
 ## Ground rules

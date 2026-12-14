@@ -166,6 +166,21 @@
   color: var(--text-faint);
 }
 
+/* The Extract chip is a link out to PrivScan. */
+.features__item--link {
+  text-decoration: none;
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+
+.features__item--link:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+  background: var(--surface);
+}
+
 .footer {
   padding: var(--s-5) var(--s-4) var(--s-6);
   text-align: center;

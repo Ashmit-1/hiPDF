@@ -3,7 +3,7 @@ import { Icon } from '../components/Icon'
 import { ResultPanel } from '../components/ResultPanel'
 import { Spinner } from '../components/Spinner'
 import { ToolTabs } from '../components/ToolTabs'
-import { ExtractTool } from '../features/extract/ExtractTool'
+import { ExtractTool, PRIVSCAN_URL } from '../features/extract/ExtractTool'
 import { FileList } from '../features/intake/FileList'
 import { UploadZone } from '../features/intake/UploadZone'
 import { MergeTool } from '../features/merge/MergeTool'
@@ -81,9 +81,25 @@ export function App() {
         {files.length === 0 ? (
           <ul className="features" aria-label="Available tools">
             {TOOLS.map((tool) => (
-              <li key={tool.id} className="features__item">
-                <Icon name={TOOL_ICONS[tool.id]} size={15} />
-                {tool.label}
+              <li key={tool.id}>
+                {tool.id === 'extract' ? (
+                  <a
+                    className="features__item features__item--link"
+                    href={PRIVSCAN_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Extract text with PrivScan (opens in a new tab)"
+                  >
+                    <Icon name={TOOL_ICONS[tool.id]} size={15} />
+                    {tool.label}
+                    <Icon name="external" size={12} />
+                  </a>
+                ) : (
+                  <span className="features__item">
+                    <Icon name={TOOL_ICONS[tool.id]} size={15} />
+                    {tool.label}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

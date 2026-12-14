@@ -913,6 +913,34 @@
   color: var(--danger);
 }
 
+.field__optional {
+  margin-left: 6px;
+  font-weight: 400;
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  text-transform: lowercase;
+}
+
+.rotate-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+/* A page icon that turns with the chosen rotation. */
+.turn-preview {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  transition: transform 0.35s var(--ease);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

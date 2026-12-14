@@ -1,4 +1,4 @@
-export type ToolId = 'organize' | 'split' | 'merge' | 'extract'
+export type ToolId = 'organize' | 'rotate' | 'split' | 'merge' | 'extract'
 
 export type ToolMeta = {
   id: ToolId
@@ -10,6 +10,7 @@ export type ToolMeta = {
 
 export const TOOLS: ToolMeta[] = [
   { id: 'organize', label: 'Organize', hint: 'Reorder, rotate or delete pages', minFiles: 1 },
+  { id: 'rotate', label: 'Rotate', hint: 'Turn pages by 90°, 180° or 270°', minFiles: 1 },
   { id: 'split', label: 'Split', hint: 'Keep only the pages you need', minFiles: 1 },
   { id: 'merge', label: 'Merge', hint: 'Combine several PDFs into one', minFiles: 2 },
   { id: 'extract', label: 'Extract text', hint: 'OCR to Markdown with PrivScan', minFiles: 1 },

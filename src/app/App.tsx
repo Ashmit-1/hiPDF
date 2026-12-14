@@ -9,6 +9,7 @@ import { FileList } from '../features/intake/FileList'
 import { UploadZone } from '../features/intake/UploadZone'
 import { MergeTool } from '../features/merge/MergeTool'
 import { OrganizeTool } from '../features/organize/OrganizeTool'
+import { RotateTool } from '../features/rotate/RotateTool'
 import { SplitTool } from '../features/split/SplitTool'
 import type { IconName } from '../components/Icon'
 import { TOOLS } from './tools'
@@ -17,6 +18,7 @@ import { useWorkspace } from './useWorkspace'
 
 const TOOL_ICONS: Record<string, IconName> = {
   organize: 'grid',
+  rotate: 'rotate',
   split: 'scissors',
   merge: 'layers',
   extract: 'text',
@@ -136,6 +138,7 @@ export function App() {
 
             <div className="panel">
               {activeTool === 'organize' ? <OrganizeTool {...toolProps} /> : null}
+              {activeTool === 'rotate' ? <RotateTool {...toolProps} /> : null}
               {activeTool === 'split' ? <SplitTool {...toolProps} /> : null}
               {activeTool === 'merge' ? <MergeTool {...toolProps} /> : null}
               {activeTool === 'extract' ? <ExtractTool /> : null}

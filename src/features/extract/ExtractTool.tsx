@@ -1,65 +1,37 @@
-import type { ToolProps } from '../../app/useWorkspace'
-import { Button } from '../../components/Button'
-import { PdfError } from '../../lib/pdf/errors'
-import { openDocument } from '../../lib/pdf/render'
-import { extractTextChunks } from '../../lib/pdf/text'
-import { textBlob } from '../../lib/util/download'
-import { baseName, createId, plural } from '../../lib/util/format'
-import { documentToMarkdown } from '../../lib/util/markdown'
+import { Icon } from '../../components/Icon'
 
-export function ExtractTool({ files, busy, runTask }: ToolProps) {
-  const file = files[0]
+export const PRIVSCAN_URL = 'https://privscan.pages.dev'
 
-  async function handleExtract() {
-    await runTask('Reading document…', async (onProgress) => {
-      const bytes = await file.file.arrayBuffer()
-      const { doc, close } = await openDocument(bytes)
-
-      try {
-        const pages = await extractTextChunks(doc, (done, total) =>
-          onProgress(`Extracting text · page ${done} of ${total}`),
-        )
-        const markdown = documentToMarkdown(pages)
-
-        if (!markdown.trim()) {
-          throw new PdfError(
-            'unsupported',
-            'No selectable text was found. This looks like a scanned document, which needs OCR.',
-          )
-        }
-
-        return {
-          id: createId(),
-          tool: 'extract',
-          filename: `${baseName(file.name)}.md`,
-          blob: textBlob(markdown),
-          summary: `${plural(pages.length, 'page')} · ${markdown.length.toLocaleString()} characters`,
-          markdown,
-        }
-      } finally {
-        await close()
-      }
-    })
-  }
-
+/**
+ * Extraction is delegated to PrivScan: it does OCR as well as digital text and
+ * runs in the browser, so the file still never leaves the device.
+ */
+export function ExtractTool() {
   return (
     <div className="tool">
       <div className="tool__head">
         <h2>Extract text</h2>
         <p>
-          {file.name} · {plural(file.pageCount, 'page')}
+          Turn PDFs and scans into clean Markdown with PrivScan. It handles OCR for
+          scanned pages and runs entirely in your browser.
         </p>
       </div>
 
       <p className="tool__note">
-        Text is pulled out page by page and shaped into Markdown. Scanned images of text
-        can&apos;t be extracted without OCR.
+        <Icon name="file" size={14} />
+        Opens in a new tab. Your document is never uploaded.
       </p>
 
       <div className="tool__actions">
-        <Button variant="primary" icon="check" loading={busy} onClick={handleExtract}>
-          Extract as Markdown
-        </Button>
+        <a
+          className="btn btn--primary btn--md"
+          href={PRIVSCAN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="external" size={17} />
+          <span>Open PrivScan</span>
+        </a>
       </div>
     </div>
   )

@@ -3,7 +3,7 @@
 **PDF tools that stay on your device.**
 
 hiPDF is a small, quiet PDF toolkit that runs entirely in your browser. Merge documents,
-split them apart, reorder or rotate pages, and pull the text out as Markdown — without
+split them apart, reorder or rotate pages, and turn them into Markdown for OCR — without
 uploading a single byte to a server.
 
 Most online PDF sites ask you to trust them with your contracts, statements, medical
@@ -17,7 +17,7 @@ processed by the tab you're already looking at, and it's gone when you close it.
   into one file per page.
 - **Organize** — drag pages into a new order, rotate them, or delete the ones you
   don't need.
-- **Extract text** — turn a PDF into clean Markdown, ready to copy or download.
+- **Extract text** — OCR a PDF or scan into clean Markdown with [PrivScan](https://privscan.pages.dev).
 
 Everything is client-side, so it works offline once the page has loaded, and there is
 no file size limit imposed by an upload endpoint.

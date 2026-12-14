@@ -12,7 +12,7 @@ export const TOOLS: ToolMeta[] = [
   { id: 'organize', label: 'Organize', hint: 'Reorder, rotate or delete pages', minFiles: 1 },
   { id: 'split', label: 'Split', hint: 'Keep only the pages you need', minFiles: 1 },
   { id: 'merge', label: 'Merge', hint: 'Combine several PDFs into one', minFiles: 2 },
-  { id: 'extract', label: 'Extract text', hint: 'Turn the document into Markdown', minFiles: 1 },
+  { id: 'extract', label: 'Extract text', hint: 'OCR to Markdown with PrivScan', minFiles: 1 },
 ]
 
 export function toolMeta(id: ToolId): ToolMeta {

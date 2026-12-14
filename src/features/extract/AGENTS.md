@@ -1,6 +1,7 @@
 # src/features/extract/
 
-- `ExtractTool.tsx` — runs extraction and reports per-page progress.
+- `ExtractTool.tsx` — a launcher for PrivScan (`https://privscan.pages.dev`), which
+  does OCR and PDF → Markdown in the browser.
 
-Text is pulled with pdf.js in `src/lib/pdf/text.ts` and shaped into Markdown in
-`src/lib/util/markdown.ts`.
+hiPDF deliberately does not extract text itself. Don't reintroduce a local
+extraction pipeline here without a reason; PrivScan is the source of truth.

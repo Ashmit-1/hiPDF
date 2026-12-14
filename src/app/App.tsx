@@ -118,7 +118,7 @@ export function App() {
               {activeTool === 'organize' ? <OrganizeTool {...toolProps} /> : null}
               {activeTool === 'split' ? <SplitTool {...toolProps} /> : null}
               {activeTool === 'merge' ? <MergeTool {...toolProps} /> : null}
-              {activeTool === 'extract' ? <ExtractTool {...toolProps} /> : null}
+              {activeTool === 'extract' ? <ExtractTool /> : null}
             </div>
           </section>
         ) : null}

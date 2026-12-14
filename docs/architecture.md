@@ -14,7 +14,6 @@ index.html
         └── lib/
             ├── pdf/validate.ts  magic-byte sniffing, size limits
             ├── pdf/render.ts    pdf.js thumbnails
-            ├── pdf/text.ts      pdf.js text extraction
             └── pdf/worker/      pdf-lib work inside a Web Worker
 ```
 
@@ -22,8 +21,7 @@ index.html
 
 - **pdf-lib** is a pure-JS PDF *writer*. It is the right tool for page-tree surgery
   (merge, split, reorder, rotate, delete) and runs anywhere, including a worker.
-- **pdf.js** is a PDF *reader/renderer*. It is the right tool for drawing page
-  thumbnails and extracting text.
+- **pdf.js** is a PDF *reader/renderer*. It draws page thumbnails and nothing else.
 
 They do different jobs, so both are present. pdf.js already runs its own worker for
 parsing, so it is used from the main thread and kept to small, lazy, low-resolution

@@ -75,6 +75,13 @@ const paths: Record<string, ReactNode> = {
     </>
   ),
   text: <path d="M4 6h16M4 11h10M4 16h13M4 21h7" />,
+  external: (
+    <>
+      <path d="M14 4h6v6" />
+      <path d="M20 4 11 13" />
+      <path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+    </>
+  ),
   warning: (
     <>
       <path d="M12 9v5" />

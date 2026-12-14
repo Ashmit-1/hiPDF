@@ -29,8 +29,6 @@ export function ResultPanel({ result }: { result: ToolResult }) {
     }
   }
 
-  const isMarkdown = result.tool === 'extract'
-
   return (
     <section className="result" aria-label="Result">
       <header className="result__head">
@@ -55,13 +53,6 @@ export function ResultPanel({ result }: { result: ToolResult }) {
           {copied ? 'Copied' : copyError ? 'Copy failed' : 'Copy Markdown'}
         </Button>
       </div>
-
-      {isMarkdown ? (
-        <details className="result__preview">
-          <summary>Preview Markdown</summary>
-          <pre>{result.markdown}</pre>
-        </details>
-      ) : null}
     </section>
   )
 }

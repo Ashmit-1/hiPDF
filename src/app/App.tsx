@@ -9,9 +9,17 @@ import { UploadZone } from '../features/intake/UploadZone'
 import { MergeTool } from '../features/merge/MergeTool'
 import { OrganizeTool } from '../features/organize/OrganizeTool'
 import { SplitTool } from '../features/split/SplitTool'
+import type { IconName } from '../components/Icon'
 import { TOOLS } from './tools'
 import { useTheme } from './useTheme'
 import { useWorkspace } from './useWorkspace'
+
+const TOOL_ICONS: Record<string, IconName> = {
+  organize: 'grid',
+  split: 'scissors',
+  merge: 'layers',
+  extract: 'text',
+}
 
 export function App() {
   const workspace = useWorkspace()
@@ -22,6 +30,8 @@ export function App() {
 
   return (
     <div className="app">
+      <div className="backdrop" aria-hidden="true" />
+
       <header className="topbar">
         <div className="brand">
           <span className="brand__mark" aria-hidden="true">
@@ -51,7 +61,13 @@ export function App() {
       <main className="main">
         {files.length === 0 ? (
           <section className="hero">
-            <h1>PDF tools that stay on your device.</h1>
+            <span className="hero__badge">
+              <span className="hero__dot" aria-hidden="true" />
+              Runs entirely in your browser
+            </span>
+            <h1>
+              PDF tools that <span className="hero__mark">stay on your device.</span>
+            </h1>
             <p>Merge, split, organize and extract text. Nothing is uploaded, ever.</p>
           </section>
         ) : null}
@@ -61,6 +77,17 @@ export function App() {
           busy={adding || Boolean(busy)}
           compact={files.length > 0}
         />
+
+        {files.length === 0 ? (
+          <ul className="features" aria-label="Available tools">
+            {TOOLS.map((tool) => (
+              <li key={tool.id} className="features__item">
+                <Icon name={TOOL_ICONS[tool.id]} size={15} />
+                {tool.label}
+              </li>
+            ))}
+          </ul>
+        ) : null}
 
         {error ? <Alert onDismiss={workspace.dismissError}>{error.message}</Alert> : null}
 

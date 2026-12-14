@@ -66,9 +66,10 @@ export function UploadZone({ onFiles, busy, compact }: UploadZoneProps) {
           <Icon name="upload" size={compact ? 18 : 22} />
         </span>
         <span className="drop__text">
-          <span className="drop__title">{compact ? 'Add more PDFs' : 'Drop a PDF here'}</span>
+          <span className="drop__title">{compact ? 'Add more PDFs' : 'Drop PDFs here'}</span>
           <span className="drop__hint">
-            or choose a file · up to {formatBytes(LIMITS.maxFileBytes)} each
+            or <span className="drop__browse">choose a file</span> · up to{' '}
+            {formatBytes(LIMITS.maxFileBytes)} each
           </span>
         </span>
       </button>

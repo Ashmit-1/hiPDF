@@ -1,36 +1,37 @@
 /* Design tokens. Every color in the app comes from here so both themes stay in sync. */
 
 :root {
-  /* Warm neutral scale */
-  --bg: #f6f6f3;
+  /* Warm paper neutrals */
+  --bg: #f4f4f0;
   --surface: #ffffff;
-  --surface-2: #efefea;
-  --surface-3: #e7e7e1;
+  --surface-2: #eeeeea;
+  --surface-3: #e4e4de;
 
-  --text: #1a1a17;
-  --text-muted: #6d6d66;
-  --text-faint: #94948c;
+  --text: #191917;
+  --text-muted: #6b6b64;
+  --text-faint: #98988f;
 
-  --border: #e2e2dc;
-  --border-strong: #cfcfc8;
+  --border: #e3e3dc;
+  --border-strong: #cacac1;
 
   /* Ink is the primary action color: near-black in light, near-white in dark. */
   --ink: #17171a;
   --ink-text: #ffffff;
 
-  /* Accent is used sparingly: focus, selection, small indicators. */
+  /* Accent is used sparingly: focus, selection, glow, small indicators. */
   --accent: #4a4ae0;
   --accent-soft: rgba(74, 74, 224, 0.08);
-  --accent-ring: rgba(74, 74, 224, 0.35);
+  --accent-ring: rgba(74, 74, 224, 0.3);
+  --glow: rgba(74, 74, 224, 0.09);
 
   --danger: #b42318;
   --danger-soft: rgba(180, 35, 24, 0.08);
   --success: #1f6f43;
-  --success-soft: rgba(31, 111, 67, 0.09);
+  --success-soft: rgba(31, 111, 67, 0.1);
 
   --shadow-sm: 0 1px 2px rgba(20, 20, 18, 0.05);
-  --shadow-md: 0 4px 16px -4px rgba(20, 20, 18, 0.1), 0 1px 3px rgba(20, 20, 18, 0.05);
-  --shadow-lg: 0 20px 50px -20px rgba(20, 20, 18, 0.25);
+  --shadow-md: 0 6px 20px -6px rgba(20, 20, 18, 0.14), 0 1px 3px rgba(20, 20, 18, 0.05);
+  --shadow-lg: 0 24px 60px -24px rgba(20, 20, 18, 0.28);
 
   /* Spacing */
   --s-1: 4px;
@@ -45,7 +46,7 @@
   /* Radii */
   --r-sm: 8px;
   --r-md: 12px;
-  --r-lg: 18px;
+  --r-lg: 20px;
   --r-full: 999px;
 
   /* Type */
@@ -59,7 +60,7 @@
   --text-md: 0.9375rem;
   --text-lg: 1.0625rem;
   --text-xl: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
-  --text-2xl: clamp(1.6rem, 1.2rem + 1.8vw, 2.35rem);
+  --text-2xl: clamp(1.75rem, 1.2rem + 2.6vw, 2.9rem);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 180ms;
@@ -68,24 +69,25 @@
 }
 
 [data-theme='dark'] {
-  --bg: #101012;
-  --surface: #17171a;
-  --surface-2: #1e1e22;
-  --surface-3: #26262b;
+  --bg: #0f0f11;
+  --surface: #16161a;
+  --surface-2: #1d1d22;
+  --surface-3: #25252c;
 
-  --text: #ececea;
-  --text-muted: #9b9b95;
-  --text-faint: #71716b;
+  --text: #ededeb;
+  --text-muted: #9a9a94;
+  --text-faint: #6f6f69;
 
-  --border: #2a2a2f;
-  --border-strong: #3b3b42;
+  --border: #292930;
+  --border-strong: #3a3a42;
 
-  --ink: #f2f2ef;
-  --ink-text: #141416;
+  --ink: #f4f4f1;
+  --ink-text: #131315;
 
-  --accent: #9d9bff;
-  --accent-soft: rgba(157, 155, 255, 0.12);
-  --accent-ring: rgba(157, 155, 255, 0.4);
+  --accent: #a3a1ff;
+  --accent-soft: rgba(163, 161, 255, 0.11);
+  --accent-ring: rgba(163, 161, 255, 0.4);
+  --glow: rgba(120, 118, 255, 0.12);
 
   --danger: #ff8f85;
   --danger-soft: rgba(255, 143, 133, 0.1);
@@ -93,8 +95,8 @@
   --success-soft: rgba(111, 211, 155, 0.1);
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 18px -6px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  --shadow-md: 0 8px 24px -8px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 28px 64px -28px rgba(0, 0, 0, 0.85);
 
   color-scheme: dark;
 }

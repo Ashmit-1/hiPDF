@@ -33,54 +33,85 @@
   width: var(--w, 160px);
   height: calc(var(--w, 160px) * 1.3);
   padding: 30px 22px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--sheet-border);
   border-radius: 10px;
-  background-color: var(--surface);
+  background-color: var(--sheet-bg);
   background-image: repeating-linear-gradient(
     180deg,
     transparent 0 13px,
-    color-mix(in srgb, var(--border) 85%, transparent) 13px 14px
+    var(--sheet-line) 13px 14px
   );
   background-origin: content-box;
   background-clip: content-box;
-  opacity: var(--o, 0.35);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--sheet-shadow);
+  opacity: var(--o, 0.6);
   transform: rotate(var(--rot, -8deg));
-  animation: drift var(--drift, 30s) ease-in-out infinite alternate;
+  animation-name: var(--anim, drift);
+  animation-duration: var(--drift, 30s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: var(--dir, alternate);
   animation-delay: var(--delay, 0s);
+  will-change: transform;
 }
 
+/* Five sheets, each moving differently so the field never looks like a loop. */
 .sheet--1 {
-  top: 8%;
-  right: 5%;
-  --w: 168px;
+  top: 7%;
+  right: 3%;
+  --w: 172px;
   --rot: 11deg;
-  --drift: 36s;
-  --o: 0.4;
+  --drift: 34s;
+  --o: 0.75;
 }
 
 .sheet--2 {
-  bottom: 9%;
-  left: 3%;
-  --w: 118px;
+  bottom: 6%;
+  left: 2%;
+  --w: 122px;
   --rot: -12deg;
   --drift: 44s;
   --delay: -14s;
-  --o: 0.3;
+  --anim: sway;
+  --o: 0.6;
 }
 
 .sheet--3 {
-  bottom: 24%;
-  right: 15%;
-  --w: 82px;
-  --rot: 4deg;
-  --drift: 40s;
-  --delay: -24s;
-  --o: 0.22;
+  bottom: 5%;
+  right: 7%;
+  --w: 86px;
+  --rot: 5deg;
+  --drift: 38s;
+  --delay: -22s;
+  --o: 0.45;
 }
 
-/* A scanner line sweeping down the top sheet. */
-.sheet--1::after {
+.sheet--4 {
+  top: 54%;
+  left: 1%;
+  --w: 104px;
+  --rot: -6deg;
+  --drift: 50s;
+  --delay: -30s;
+  --anim: sway;
+  --dx: -18px;
+  --o: 0.4;
+}
+
+.sheet--5 {
+  top: 4%;
+  left: 38%;
+  --w: 96px;
+  --rot: 8deg;
+  --drift: 30s;
+  --delay: -6s;
+  --anim: peek;
+  --dir: normal;
+  --o: 0.32;
+}
+
+/* A scanner line sweeping down a sheet. */
+.sheet--scan::after {
   content: '';
   position: absolute;
   left: 16px;
@@ -89,7 +120,15 @@
   height: 2px;
   border-radius: 2px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  animation: scan 7s ease-in-out infinite;
+  animation: scan var(--scan, 7s) ease-in-out infinite;
+  animation-delay: var(--scan-delay, 0s);
+}
+
+.sheet--3.sheet--scan::after {
+  --scan: 11s;
+  --scan-delay: -4s;
+  --scan-dist: 76px;
+  top: 18px;
 }
 
 @keyframes drift {
@@ -97,7 +136,32 @@
     transform: translate3d(0, 0, 0) rotate(var(--rot, -8deg));
   }
   to {
-    transform: translate3d(14px, -24px, 0) rotate(calc(var(--rot, -8deg) + 5deg));
+    transform: translate3d(var(--dx, 14px), var(--dy, -24px), 0)
+      rotate(calc(var(--rot, -8deg) + var(--drot, 5deg)));
+  }
+}
+
+@keyframes sway {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, -8deg));
+  }
+  50% {
+    transform: translate3d(var(--dx, -16px), var(--dy, -20px), 0)
+      rotate(calc(var(--rot, -8deg) - 4deg));
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, -8deg));
+  }
+}
+
+@keyframes peek {
+  0%,
+  52%,
+  100% {
+    transform: perspective(900px) rotateY(0deg) rotate(var(--rot, 8deg));
+  }
+  74% {
+    transform: perspective(900px) rotateY(-26deg) rotate(var(--rot, 8deg));
   }
 }
 
@@ -108,8 +172,8 @@
     opacity: 0.1;
   }
   50% {
-    transform: translateY(118px);
-    opacity: 0.45;
+    transform: translateY(var(--scan-dist, 118px));
+    opacity: 0.5;
   }
 }
 
@@ -1115,13 +1179,15 @@
 
   /* Keep the paper field quiet on small screens. */
   .sheet--2,
-  .sheet--3 {
+  .sheet--3,
+  .sheet--4,
+  .sheet--5 {
     display: none;
   }
 
   .sheet--1 {
     --w: 96px;
-    --o: 0.18;
+    --o: 0.35;
     top: 1%;
     right: -6%;
   }

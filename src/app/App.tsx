@@ -34,9 +34,11 @@ export function App() {
       <div className="backdrop" aria-hidden="true">
         {files.length === 0 ? (
           <>
-            <span className="sheet sheet--1" />
+            <span className="sheet sheet--1 sheet--scan" />
             <span className="sheet sheet--2" />
-            <span className="sheet sheet--3" />
+            <span className="sheet sheet--3 sheet--scan" />
+            <span className="sheet sheet--4" />
+            <span className="sheet sheet--5" />
           </>
         ) : null}
       </div>

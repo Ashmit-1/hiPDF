@@ -34,8 +34,8 @@
 
   /* Drifting background sheets */
   --sheet-bg: #ffffff;
-  --sheet-line: rgba(23, 23, 26, 0.065);
-  --sheet-border: rgba(23, 23, 26, 0.14);
+  --sheet-line: rgba(23, 23, 26, 0.08);
+  --sheet-border: rgba(23, 23, 26, 0.16);
   --sheet-shadow: 0 12px 32px -14px rgba(20, 20, 18, 0.3);
 
   /* Spacing */
@@ -103,9 +103,9 @@
   --shadow-lg: 0 28px 64px -28px rgba(0, 0, 0, 0.85);
 
   /* Lighter ink so the sheets stay visible on a dark page */
-  --sheet-bg: rgba(255, 255, 255, 0.04);
-  --sheet-line: rgba(255, 255, 255, 0.1);
-  --sheet-border: rgba(255, 255, 255, 0.13);
+  --sheet-bg: rgba(255, 255, 255, 0.055);
+  --sheet-line: rgba(255, 255, 255, 0.14);
+  --sheet-border: rgba(255, 255, 255, 0.18);
   --sheet-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.7);
 
   color-scheme: dark;

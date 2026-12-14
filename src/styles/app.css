@@ -57,45 +57,49 @@
 
 /* Five sheets, each moving differently so the field never looks like a loop. */
 .sheet--1 {
-  top: 7%;
-  right: 3%;
-  --w: 172px;
+  top: 6%;
+  right: 2%;
+  --w: 178px;
   --rot: 11deg;
   --drift: 34s;
-  --o: 0.75;
+  --dx: 22px;
+  --dy: -34px;
+  --o: 0.9;
 }
 
 .sheet--2 {
-  bottom: 6%;
+  bottom: 5%;
   left: 2%;
-  --w: 122px;
+  --w: 128px;
   --rot: -12deg;
   --drift: 44s;
   --delay: -14s;
   --anim: sway;
-  --o: 0.6;
+  --o: 0.78;
 }
 
 .sheet--3 {
   bottom: 5%;
   right: 7%;
-  --w: 86px;
+  --w: 90px;
   --rot: 5deg;
   --drift: 38s;
   --delay: -22s;
-  --o: 0.45;
+  --anim: bob;
+  --o: 0.62;
 }
 
 .sheet--4 {
   top: 54%;
   left: 1%;
-  --w: 104px;
+  --w: 108px;
   --rot: -6deg;
   --drift: 50s;
   --delay: -30s;
   --anim: sway;
-  --dx: -18px;
-  --o: 0.4;
+  --dx: -22px;
+  --dy: -26px;
+  --o: 0.58;
 }
 
 .sheet--5 {
@@ -107,7 +111,30 @@
   --delay: -6s;
   --anim: peek;
   --dir: normal;
-  --o: 0.32;
+  --o: 0.45;
+}
+
+.sheet--6 {
+  top: 14%;
+  left: 2%;
+  --w: 76px;
+  --rot: -9deg;
+  --drift: 46s;
+  --delay: -8s;
+  --anim: sway;
+  --dx: 14px;
+  --dy: -18px;
+  --o: 0.5;
+}
+
+.sheet--7 {
+  bottom: 4%;
+  left: 30%;
+  --w: 88px;
+  --rot: 7deg;
+  --drift: 42s;
+  --delay: -26s;
+  --o: 0.52;
 }
 
 /* A scanner line sweeping down a sheet. */
@@ -154,6 +181,16 @@
   }
 }
 
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, -8deg));
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(calc(var(--rot, -8deg) + 2deg));
+  }
+}
+
 @keyframes peek {
   0%,
   52%,
@@ -173,7 +210,7 @@
   }
   50% {
     transform: translateY(var(--scan-dist, 118px));
-    opacity: 0.5;
+    opacity: 0.7;
   }
 }
 
@@ -1181,7 +1218,9 @@
   .sheet--2,
   .sheet--3,
   .sheet--4,
-  .sheet--5 {
+  .sheet--5,
+  .sheet--6,
+  .sheet--7 {
     display: none;
   }
 

@@ -39,6 +39,8 @@ export function App() {
             <span className="sheet sheet--3 sheet--scan" />
             <span className="sheet sheet--4" />
             <span className="sheet sheet--5" />
+            <span className="sheet sheet--6" />
+            <span className="sheet sheet--7 sheet--scan" />
           </>
         ) : null}
       </div>
